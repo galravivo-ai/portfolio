@@ -178,6 +178,12 @@ section.alt .box{background:var(--paper)}
 .qtotal p{color:#C9D2E3;font-size:14.5px;margin-top:2px}
 .qtotal .todo{margin-top:10px;max-width:46ch}
 .qcta{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:240px}
+.qprices{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.qprices div{background:var(--navy-2);border-radius:12px;padding:10px 18px 12px;min-width:200px}
+.qprices .best{box-shadow:inset 0 0 0 2px var(--orange)}
+.qprices small{display:block;font-size:13.5px;color:#C9D2E3}
+.qprices b{display:block;font-family:var(--display);font-size:clamp(30px,3.2vw,42px);line-height:1.1;font-variant-numeric:tabular-nums}
+.qprices i{font-style:normal;font-size:13px;color:#C9D2E3}
 .qcta .tel{color:#fff}
 .tel{font-family:var(--display);font-weight:700;font-size:22px;direction:ltr;unicode-bidi:isolate;text-align:center}
 footer{background:var(--navy);color:#AAB6CC;font-size:14px;border-top:1px solid rgba(255,255,255,.12)}
@@ -319,7 +325,7 @@ footer .wrap{padding-block:12px;display:flex;flex-wrap:wrap;gap:6px 20px;justify
 <section id="offer" class="offer"><div class="wrap">
   <div class="head">
     <span class="tag">04 · ההצעה</span>
-    <h2>מה כוללת החבילה החודשית</h2>
+    <h2>הצעת מחיר: חבילה חודשית</h2>
     <p class="sub">סושיאל, צילום, קמפיינים במטא ובגוגל, ואתר. כל מה שכלול, שורה אחרי שורה.</p>
   </div>
   <article class="quote">
@@ -370,8 +376,12 @@ footer .wrap{padding-block:12px;display:flex;flex-wrap:wrap;gap:6px 20px;justify
 
     <footer class="qtotal">
       <div>
-        <h4>רוצים לקבל הצעה לעסק שלכם?</h4>
-        <p>שלחו הודעה ונתאים את החבילה לעסק.</p>
+        <h4>מחיר חודשי</h4>
+        <p>לשלוש המסעדות בראשון לציון: פסאו, אומינו סושי וטאלה תאי.</p>
+        <div class="qprices">
+          <div><small>מסעדה אחת</small><b>₪5,500</b><i>לחודש, לכל מסעדה</i></div>
+          <div class="best"><small>שלוש המסעדות יחד</small><b>₪5,000</b><i>לחודש, לכל מסעדה · ₪15,000 בסך הכול</i></div>
+        </div>
       </div>
       <div class="qcta">
         <a class="btn" href="https://wa.me/972545938030">דברו איתי בוואטסאפ</a>
