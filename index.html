@@ -173,18 +173,22 @@ section.alt .box{background:var(--paper)}
 .qrows b{font-size:16.5px;font-weight:700}
 .qrows p{color:var(--mute);font-size:15px;line-height:1.5;max-width:62ch}
 .qrows span{justify-self:end;white-space:nowrap;background:#EEF3FF;color:#1E40AF;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
-.qtotal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:center;background:var(--navy);color:#fff;padding:20px 28px;margin-top:10px}
-.qtotal h4{font-family:var(--display);font-size:24px;line-height:1.1}
-.qtotal p{color:#C9D2E3;font-size:14.5px;margin-top:2px}
-.qtotal .todo{margin-top:10px;max-width:46ch}
-.qcta{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:240px}
-.qprices{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
-.qprices div{background:var(--navy-2);border-radius:12px;padding:10px 18px 12px;min-width:200px}
-.qprices .best{box-shadow:inset 0 0 0 2px var(--orange)}
-.qprices small{display:block;font-size:13.5px;color:#C9D2E3}
-.qprices b{display:block;font-family:var(--display);font-size:clamp(30px,3.2vw,42px);line-height:1.1;font-variant-numeric:tabular-nums}
-.qprices i{font-style:normal;font-size:13px;color:#C9D2E3}
-.qcta .tel{color:#fff}
+.qtotal{border-top:3px solid var(--navy);padding:20px 28px 24px;margin-top:10px;background:#FAFBFD}
+.qsumhead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 16px;margin-bottom:10px}
+.qsumhead h4{font-family:var(--display);font-size:24px;line-height:1.1}
+.qsumhead p{color:var(--mute);font-size:14.5px}
+.qsum{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.qsum th,.qsum td{padding:13px 16px;text-align:start;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.qsum thead th{font-size:13px;font-weight:500;color:var(--mute);background:#F3F5FA;padding-block:8px}
+.qsum tbody th{font-size:16.5px;font-weight:700}
+.qsum td{font-size:17px}
+.qsum td:last-child{font-weight:700;font-size:20px}
+.qsum tbody tr:last-child th,.qsum tbody tr:last-child td{border-bottom:0}
+.qsum .best th,.qsum .best td{background:#EEF3FF}
+.qsum .best th{box-shadow:inset -4px 0 0 var(--blue)}
+.qcta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;margin-top:16px}
+.qcta .btn{min-width:240px}
+.qcta .tel{color:var(--ink);text-decoration:none;font-size:22px}
 .tel{font-family:var(--display);font-weight:700;font-size:22px;direction:ltr;unicode-bidi:isolate;text-align:center}
 footer{background:var(--navy);color:#AAB6CC;font-size:14px;border-top:1px solid rgba(255,255,255,.12)}
 footer .wrap{padding-block:12px;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
@@ -214,7 +218,7 @@ footer .wrap{padding-block:12px;display:flex;flex-wrap:wrap;gap:6px 20px;justify
   .sdots{display:flex;justify-content:center;gap:8px;margin-top:14px}.sdots button{background:rgba(255,255,255,.3)}.sdots button[aria-current=true]{background:var(--orange)}
   .qhead,.qgroup,.qtotal{padding-inline:16px}.qhead .who2{text-align:start}
   .qrows li{grid-template-columns:minmax(0,1fr) auto}.qrows p{grid-column:1/-1;grid-row:2;font-size:14.5px}.qrows span{grid-column:2;grid-row:1}
-  .qtotal{grid-template-columns:1fr}.qcta{min-width:0}
+  .qsum th,.qsum td{padding:11px 10px}.qsum td:last-child{font-size:18px}.qcta{flex-direction:column;align-items:stretch;text-align:center}
   .tbl{padding:6px 8px 12px}.tbl table{font-size:12.5px}.tbl td,.tbl th{padding-inline:3px}.tbl .hl .o{padding:1px 8px}.call{gap:0 22px;padding-inline:14px}.zoom svg{width:40px}
   .slide{grid-template-columns:1fr}.dots button{width:22px}.cnav{gap:10px}
   .weeks{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-12px;padding-inline:12px;scroll-padding-inline:12px}.weeks::-webkit-scrollbar{display:none}
@@ -374,20 +378,20 @@ footer .wrap{padding-block:12px;display:flex;flex-wrap:wrap;gap:6px 20px;justify
       </ul>
     </section>
 
-    <footer class="qtotal">
-      <div>
-        <h4>מחיר חודשי</h4>
-        <p>לשלוש המסעדות בראשון לציון: פסאו, אומינו סושי וטאלה תאי.</p>
-        <div class="qprices">
-          <div><small>מסעדה אחת</small><b>₪5,500</b><i>לחודש, לכל מסעדה</i></div>
-          <div class="best"><small>שלוש המסעדות יחד</small><b>₪5,000</b><i>לחודש, לכל מסעדה · ₪15,000 בסך הכול</i></div>
-        </div>
-      </div>
+    <div class="qtotal">
+      <div class="qsumhead"><h4>סיכום מחיר</h4><p>פסאו · אומינו סושי · טאלה תאי, ראשון לציון</p></div>
+      <table class="qsum">
+        <thead><tr><th scope="col">אפשרות</th><th scope="col">מחיר למסעדה</th><th scope="col">סך הכול לחודש</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">מסעדה אחת</th><td>₪5,500</td><td>₪5,500</td></tr>
+          <tr class="best"><th scope="row">שלוש המסעדות יחד</th><td>₪5,000</td><td>₪15,000</td></tr>
+        </tbody>
+      </table>
       <div class="qcta">
         <a class="btn" href="https://wa.me/972545938030">דברו איתי בוואטסאפ</a>
-        <p class="tel">054-5938030</p>
+        <a class="tel" href="tel:+972545938030">054-5938030</a>
       </div>
-    </footer>
+    </div>
   </article>
 </div></section>
 
