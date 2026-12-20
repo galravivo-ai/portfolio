@@ -237,6 +237,7 @@ footer .wrap{padding-block:12px;display:flex;flex-wrap:wrap;gap:6px 20px;justify
 }
 .qsum td{white-space:nowrap}@media(max-width:760px){.qsum td:last-child{font-size:16.5px}.qsum tbody th{font-size:15px}}
 .phone{aspect-ratio:4/5;border-radius:22px}
+.vids img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#0b1220}
 </style>
 </head>
 <body>
@@ -250,9 +251,9 @@ footer .wrap{padding-block:12px;display:flex;flex-wrap:wrap;gap:6px 20px;justify
     <p class="lead">כבר 8 שנים אני מנהל סושיאל, קמפיינים ואתרים לעסקים. עובדים ישירות איתי, בלי סוכנות ובלי מתווכים.</p>
   </div>
   <div class="phones" aria-label="תכנים מתוך העבודות">
-    <div class="phone"><video src="gantt/homeii-3.mp4" poster="gantt/homeii-3.jpg" autoplay muted loop playsinline aria-label="וידאו של HOMEii: 3 אוטומציות להתחיל מהן"></video></div>
+    <div class="phone"><video src="home/goodwood-reel.mp4" poster="home/goodwood-reel.jpg" autoplay muted loop playsinline aria-label="קרוסלה של Good Wood: החלל הציבורי בבית של לקוחה"></video></div>
     <div class="phone"><video src="gantt/homeii-1.mp4" poster="gantt/homeii-1.jpg" autoplay muted loop playsinline aria-label="קרוסלה של HOMEii: 5 שאלות לפני שסוגרים"></video></div>
-    <div class="phone"><video src="gantt/homeii-4.mp4" poster="gantt/homeii-4.jpg" autoplay muted loop playsinline aria-label="וידאו של HOMEii: צ׳ק-ליסט לבית לפני טיסה"></video></div>
+    <div class="phone"><video src="home/aqua-reel.mp4" poster="home/aqua-reel.jpg" autoplay muted loop playsinline aria-label="פוסטים של אקווה מלח: אקווריומים ובריכות נוי"></video></div>
   </div>
 </div></header>
 
@@ -274,9 +275,19 @@ footer .wrap{padding-block:12px;display:flex;flex-wrap:wrap;gap:6px 20px;justify
 
 <main>
 
+<section id="social"><div class="wrap wide">
+  <div class="head">
+    <span class="tag">01 · סושיאל אורגני</span>
+    <h2>עמודי אינסטגרם של לקוחות</h2>
+    <p class="sub">עמודים של לקוחות שאני עובד איתם, מעיצוב הבית ועד מסעדות. הכפתור מתחת לכל עמוד מוביל לעמוד עצמו.</p>
+  </div>
+  <div class="car" id="car" role="region" aria-roledescription="קרוסלה" aria-label="עמודי האינסטגרם"><div class="ctrack" id="clients"></div></div>
+  <div class="cnav"><button class="arrow" id="prev" aria-label="הקודם">→</button><div class="dots" id="dots"></div><button class="arrow" id="next" aria-label="הבא">←</button></div>
+</div></section>
+
 <section id="month" class="alt"><div class="wrap">
   <div class="head">
-    <span class="tag">01 · חודש תוכן לדוגמה</span>
+    <span class="tag">02 · חודש תוכן לדוגמה</span>
     <h2>כך נראה חודש עבודה</h2>
     <p class="sub">לפני כל חודש מקבלים לוח תוכן שבועי. לכל פוסט יש תאריך, עיצוב, כיתוב מוכן וכפתור אישור.</p>
   </div>
@@ -304,7 +315,7 @@ footer .wrap{padding-block:12px;display:flex;flex-wrap:wrap;gap:6px 20px;justify
 
 <section id="paid"><div class="wrap">
   <div class="head">
-    <span class="tag">02 · קידום ממומן</span>
+    <span class="tag">03 · קידום ממומן</span>
     <h2><em>תוצאות</em> בפייסבוק ובאינסטגרם</h2>
     <p class="sub">לידים, מבצעים, אירועים ורימרקטינג בפייסבוק ובאינסטגרם, עם מעקב ושיפור שוטף.</p>
   </div>
@@ -314,7 +325,7 @@ footer .wrap{padding-block:12px;display:flex;flex-wrap:wrap;gap:6px 20px;justify
 
 <section id="offer" class="offer"><div class="wrap">
   <div class="head">
-    <span class="tag">03 · ההצעה</span>
+    <span class="tag">04 · ההצעה</span>
     <h2>הצעת מחיר ל-BG Projects</h2>
     <p class="sub">ניהול קמפיינים ממומנים שמביאים פניות לסגירת מרפסות, פרגולות, דקים ומטבחי חוץ. כל מה שכלול, שורה אחרי שורה.</p>
   </div>
@@ -374,7 +385,44 @@ footer .wrap{padding-block:12px;display:flex;flex-wrap:wrap;gap:6px 20px;justify
 
 <script>
 {
-// קמפיינים: טבלה לכל לקוח, השורה המודגשת מוגדלת מתחתיה
+// לקוחות הסושיאל: לכל אחד לוגו, מספר עוקבים וארבעה רילסים
+const C=[
+ {k:'goodwood',name:'Good Wood',desc:'רהיטים ועיצוב הבית · חיפה',f:'2,997',u:'goodwoodhaifa',m:[1,2,3]},
+ {k:'aqua',name:'אקווה מלח',desc:'אקווריומים ובריכות נוי בהתאמה אישית',f:'201',u:'aqua_melah',m:[1,2,3]},
+ {k:'jackos',name:"ג'קו סטריט",desc:'מסעדת שף ירושלמית · קבוצת ג\'קו',f:'12.5K',u:'jackosstreet74',v:[4,5,2,1]},
+ {k:'super',name:'סופר המזרח',desc:'מסעדה אסייתית · קבוצת ג\'קו',f:'11K',u:'super_hamizrah',v:[2,1,4,5]},
+ {k:'rosie',name:'רוזי',desc:'רופטופ ובייקרי · קבוצת ג\'קו',f:'5.4K',n:1,u:'rosie_jerusalem',v:[1,3,4,5]},
+ {k:'maleo',name:'מלאו',desc:'מסעדת שף בגן הוורדים · קבוצת ג\'קו',f:'3.4K',n:1,u:'maleo_jerusalem',v:[4,2,5,3]},
+ {k:'luciana',name:"לוצ'נה",desc:'איטלקית בראשון לציון',f:'6.8K',u:'luciana.rishon',v:[2,3,5,1]},
+ {k:'nuna',name:'נונה',desc:'מופלטה בשוק מחנה יהודה',f:'7.1K',u:'nuna_mufleta',v:[1,3,4]}
+];
+const card=c=>`<article class="box client">${c.n?'<span class="new">עמוד חדש</span>':''}
+<header><img class="av" src="avatars/${c.k}.jpg" alt="הלוגו של ${c.name}"><div class="who"><h3>${c.name}</h3><p>${c.desc}</p></div><span class="f"><b>${c.f}</b>עוקבים</span></header>
+<div class="vids">${c.m?c.m.map((n,i)=>`<img src="home/${c.k}-${n}.jpg" alt="פוסט ${i+1} של ${c.name}" loading="lazy">`).join(''):c.v.slice(0,3).map((n,i)=>`<video src="video/${c.k}-${n}.mp4" poster="video/${c.k}-${n}.jpg" playsinline muted loop preload="none" aria-label="רילס ${i+1} של ${c.name}"></video>`).join('')}</div>
+<a class="btn ig" href="https://www.instagram.com/${c.u}/">לעמוד האינסטגרם של ${c.name} ←</a></article>`;
+let G,cur=0,seen=false,hold=false;const mq=matchMedia('(max-width:760px)'),ct=document.getElementById('clients'),car=document.getElementById('car'),dots=document.getElementById('dots');
+
+
+
+// רק הסרטונים של השקף הגלוי רצים, ורק כשהקרוסלה על המסך
+const sync=()=>[...ct.children].forEach((s,i)=>{s.inert=i!==cur;s.querySelectorAll('video').forEach(v=>{if(i===cur&&seen)v.play().catch(()=>{});else{v.pause();v.muted=true}})});
+const go=i=>{cur=(i+G.length)%G.length;ct.style.transform=`translateX(${-100*cur}%)`;[...dots.children].forEach((d,j)=>d.setAttribute('aria-current',j===cur));sync()};
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('prev').onclick=()=>go(cur-1);
+
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;sync()},{threshold:.25}).observe(car);
+const sec=document.getElementById('social');
+['pointerenter','focusin'].forEach(n=>sec.addEventListener(n,()=>hold=true));
+['pointerleave','focusout'].forEach(n=>sec.addEventListener(n,()=>hold=false));
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(seen&&!hold&&[...ct.querySelectorAll('video')].every(v=>v.muted))go(cur+1)},3000);
+// לחיצה על סרטון מפעילה או משתיקה את הקול שלו
+ct.addEventListener('click',e=>{const v=e.target.closest('video');if(!v)return;const on=v.muted;ct.querySelectorAll('video').forEach(x=>x.muted=true);v.muted=!on});
+// בנייד כל שקף מציג מסעדה אחת, במסך רחב שתיים
+const build=()=>{G=mq.matches?C.map((c,i)=>[i]):[[0,1],[2,3],[4,5],[6,7]];
+ct.innerHTML=G.map(g=>`<div class="slide">${g.map(j=>card(C[j])).join('')}</div>`).join('');
+dots.innerHTML=G.map((g,i)=>`<button aria-label="שקף ${i+1} מתוך ${G.length}"></button>`).join('');
+[...dots.children].forEach((d,j)=>d.onclick=()=>go(j));go(0)};
+mq.addEventListener('change',build);build();// קמפיינים: טבלה לכל לקוח, השורה המודגשת מוגדלת מתחתיה
 const P=[
  {t:"לוצ'נה ראשון",e:'אירועים',d:'15.6.2026 עד 30.7.2026',h:0,r:[['אירועים לוצ\'נה 15.6','167','שיחות וואטסאפ','₪27.37','לשיחה'],['לידים מלצרים 21/06','162','פניות בוואטסאפ','₪15.32','לפנייה'],['דרושים טבחים 9.6','95','לידים בטופס','₪29.39','לליד']]},
  {t:'מלאו ירושלים',e:'אירועים',d:'27.9.2026 עד 30.10.2026',h:0,r:[['אירועים, טופס לידים 27.09','89','לידים בטופס','₪32.34','לליד'],['דרושים ברמנים 14.09','65','פניות בוואטסאפ','₪22.73','לפנייה'],['דרושים טבחים','37','פניות בוואטסאפ','₪39.38','לפנייה']]},
