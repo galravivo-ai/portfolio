@@ -237,7 +237,7 @@ footer .wrap{padding-block:12px;display:flex;flex-wrap:wrap;gap:6px 20px;justify
 }
 .qsum td{white-space:nowrap}@media(max-width:760px){.qsum td:last-child{font-size:16.5px}.qsum tbody th{font-size:15px}}
 .phone{aspect-ratio:9/16;border-radius:22px}
-.pcap{text-align:center;color:#C9D2E3;font-size:14.5px}
+.pcap{direction:ltr;text-align:center;color:#C9D2E3;font-size:14.5px}
 .slide .client:only-child{grid-column:1/-1;width:100%;max-width:640px;margin-inline:auto}
 @media(max-width:760px){.pcap{grid-row:6;font-size:13px}}
 .vids img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#0b1220}
@@ -256,12 +256,12 @@ footer .wrap{padding-block:12px;display:flex;flex-wrap:wrap;gap:6px 20px;justify
     <p class="lead">כבר 8 שנים אני מנהל סושיאל, קמפיינים ואתרים לעסקים. עובדים ישירות איתי, בלי סוכנות ובלי מתווכים.</p>
   </div>
   <div class="screens">
-  <div class="phones" aria-label="סרטונים של לפטיו קרמיקה">
-    <div class="phone"><video src="home/lapatio-2.mp4" poster="video/lapatio-2.jpg" autoplay muted loop playsinline aria-label="סרטון של לפטיו קרמיקה: תצוגת ריצופים, פרקט ומקלחות"></video></div>
-    <div class="phone"><video src="home/lapatio-1.mp4" poster="video/lapatio-1.jpg" autoplay muted loop playsinline aria-label="סרטון של לפטיו קרמיקה: הכול לבית במקום אחד"></video></div>
-    <div class="phone"><video src="home/lapatio-3.mp4" poster="video/lapatio-3.jpg" autoplay muted loop playsinline aria-label="סרטון של לפטיו קרמיקה: סיור באולם התצוגה"></video></div>
+  <div class="phones" aria-label="סרטונים של לקוחות">
+    <div class="phone"><video src="home/goodwood-reel.mp4" poster="home/goodwood-reel.jpg" autoplay muted loop playsinline aria-label="סרטון של Good Wood: רהיטים ועיצוב הבית"></video></div>
+    <div class="phone"><video src="home/lapatio-1.mp4" poster="video/lapatio-1.jpg" data-list="home/lapatio-1.mp4,home/lapatio-2.mp4,home/lapatio-3.mp4" autoplay muted playsinline aria-label="סרטונים של לפטיו קרמיקה"></video></div>
+    <div class="phone"><video src="home/homeii-1.mp4" poster="home/homeii-1.jpg" data-list="home/homeii-1.mp4,home/homeii-2.mp4,home/homeii-3.mp4" autoplay muted playsinline aria-label="סרטונים של HOMEii, בית חכם"></video></div>
   </div>
-  <p class="pcap">סרטונים של לפטיו קרמיקה, כפר עציון</p>
+  <p class="pcap">Good Wood · לפטיו קרמיקה · HOMEii</p>
   </div>
 </div></header>
 
@@ -449,6 +449,8 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(mq
 w.addEventListener('pointerdown',()=>stop=Date.now()+8000);
 new IntersectionObserver(e=>vis=e[0].isIntersecting,{threshold:.5}).observe(w);
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!mw.matches||!vis||Date.now()<stop)return;i=(i+1)%w.children.length;w.scrollTo({left:w.children[i].offsetLeft-w.children[0].offsetLeft,behavior:'smooth'})},3500)})}
+// טלפון עם כמה סרטונים: כשסרטון נגמר עוברים לבא
+document.querySelectorAll('.phone video[data-list]').forEach(v=>{const l=v.dataset.list.split(',');let i=0;v.addEventListener('ended',()=>{i=(i+1)%l.length;v.src=l[i];v.play().catch(()=>{})})});
 // פס הלוגואים: עותק שני של הרשימה כדי שהתנועה תהיה רציפה
 const t=document.getElementById('track'),u=t.firstElementChild.cloneNode(true);u.setAttribute('aria-hidden','true');t.appendChild(u);
 }
