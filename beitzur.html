@@ -255,7 +255,7 @@ footer .wrap{padding-block:12px;display:flex;flex-wrap:wrap;gap:6px 20px;justify
   </div>
   <div class="screens">
   <div class="phones" aria-label="סרטונים של לקוחות">
-    <div class="phone"><video src="home/aqua-video.mp4" poster="home/aqua-video.jpg" autoplay muted loop playsinline aria-label="סרטון של אקווה מלח: אקווריומים ובריכות נוי"></video></div>
+    <div class="phone"><video src="home/aqua-melah-1.mp4" poster="home/aqua-melah-1.jpg" autoplay muted loop playsinline aria-label="סרטון של אקווה מלח: אקווריומים ובריכות נוי"></video></div>
     <div class="phone"><video src="home/lapatio-1.mp4" poster="video/lapatio-1.jpg" data-list="home/lapatio-1.mp4,home/lapatio-2.mp4,home/lapatio-3.mp4" autoplay muted playsinline aria-label="סרטונים של לפטיו קרמיקה"></video></div>
     <div class="phone"><video src="home/homeii-1.mp4" poster="home/homeii-1.jpg" data-list="home/homeii-1.mp4,home/homeii-2.mp4,home/homeii-3.mp4" autoplay muted playsinline aria-label="סרטונים של HOMEii, בית חכם"></video></div>
   </div>
@@ -300,10 +300,10 @@ footer .wrap{padding-block:12px;display:flex;flex-wrap:wrap;gap:6px 20px;justify
     <article class="box plan">
       <header><h3>HOMEii · בית חכם</h3><span>אינסטגרם ופייסבוק · כל יום שלישי</span></header>
       <ol class="weeks">
-        <li><video src="gantt/homeii-1.mp4" poster="gantt/homeii-1.jpg" autoplay muted loop playsinline preload="metadata" aria-label="קרוסלה: 5 שאלות לפני שסוגרים, שקף מונפש"></video><span class="d">15.12</span><small>קרוסלה, 7 שקפים</small></li>
+        <li><video src="gantt/homeii-1.mp4" poster="gantt/homeii-1.jpg" muted loop playsinline preload="none" aria-label="קרוסלה: 5 שאלות לפני שסוגרים, שקף מונפש"></video><span class="d">15.12</span><small>קרוסלה, 7 שקפים</small></li>
         <li><img src="gantt/homeii-2.jpg" alt="שער קרוסלה: 4 טעויות יקרות" loading="lazy"><span class="d">22.12</span><small>קרוסלה, 6 שקפים</small></li>
-        <li><video src="gantt/homeii-3.mp4" poster="gantt/homeii-3.jpg" autoplay muted loop playsinline preload="metadata" aria-label="וידאו: 3 אוטומציות להתחיל מהן"></video><span class="d">29.12</span><small>פוסט או וידאו קצר</small></li>
-        <li><video src="gantt/homeii-4.mp4" poster="gantt/homeii-4.jpg" autoplay muted loop playsinline preload="metadata" aria-label="וידאו: צ׳ק-ליסט לבית לפני טיסה"></video><span class="d">5.1</span><small>פוסט או וידאו קצר</small></li>
+        <li><video src="gantt/homeii-3.mp4" poster="gantt/homeii-3.jpg" muted loop playsinline preload="none" aria-label="וידאו: 3 אוטומציות להתחיל מהן"></video><span class="d">29.12</span><small>פוסט או וידאו קצר</small></li>
+        <li><video src="gantt/homeii-4.mp4" poster="gantt/homeii-4.jpg" muted loop playsinline preload="none" aria-label="וידאו: צ׳ק-ליסט לבית לפני טיסה"></video><span class="d">5.1</span><small>פוסט או וידאו קצר</small></li>
       </ol>
     </article>
     <article class="box plan">
@@ -311,7 +311,7 @@ footer .wrap{padding-block:12px;display:flex;flex-wrap:wrap;gap:6px 20px;justify
       <ol class="weeks">
         <li><img src="gantt/afex-1.jpg" alt="רילס של AFEX: עד 6 שחקנים, 3 מאמנים" loading="lazy"><span class="d">15.12</span><small>רילס, 15-20 שניות</small></li>
         <li><img src="gantt/afex-2.jpg" alt="שער קרוסלה: 3 מאמנים, 3 תחנות, אימון אחד" loading="lazy"><span class="d">22.12</span><small>קרוסלה, 4 שקפים</small></li>
-        <li><video src="gantt/afex-3.mp4" autoplay muted loop playsinline preload="metadata" aria-label="רילס: תרגיל השבוע, 1 על 1 עם הגב ליריב"></video><span class="d">29.12</span><small>רילס, 14 שניות</small></li>
+        <li><video src="gantt/afex-3.mp4" poster="gantt/afex-3.jpg" muted loop playsinline preload="none" aria-label="רילס: תרגיל השבוע, 1 על 1 עם הגב ליריב"></video><span class="d">29.12</span><small>רילס, 14 שניות</small></li>
         <li><img src="gantt/afex-4.jpg" alt="פוסט הצוות: שחקני עבר, מאמנים היום" loading="lazy"><span class="d">5.1</span><small>פוסט תמונה</small></li>
       </ol>
     </article>
@@ -449,6 +449,14 @@ new IntersectionObserver(e=>vis=e[0].isIntersecting,{threshold:.5}).observe(w);
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!mw.matches||!vis||Date.now()<stop)return;i=(i+1)%w.children.length;w.scrollTo({left:w.children[i].offsetLeft-w.children[0].offsetLeft,behavior:'smooth'})},3500)})}
 // טלפון עם כמה סרטונים: כשסרטון נגמר עוברים לבא
 document.querySelectorAll('.phone video[data-list]').forEach(v=>{const l=v.dataset.list.split(',');let i=0;v.addEventListener('ended',()=>{i=(i+1)%l.length;v.src=l[i];v.play().catch(()=>{})})});
+/* schedule videos load only when they come on screen */
+const gio=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>on?v.play().catch(()=>{}):v.pause()),{threshold:.25});
+document.querySelectorAll('video[src^="gantt/"]').forEach(v=>gio.observe(v));
+/* autoplay can be blocked (battery saver, in-app browsers): retry when ready and on first touch */
+const playPhones=()=>document.querySelectorAll('.phone video').forEach(v=>{if(v.paused){v.muted=true;v.play().catch(()=>{})}});
+document.querySelectorAll('.phone video').forEach(v=>v.addEventListener('canplay',playPhones,{once:true}));
+['touchstart','click','scroll'].forEach(e=>addEventListener(e,playPhones,{once:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)playPhones()});playPhones();
 // פס הלוגואים: עותק שני של הרשימה כדי שהתנועה תהיה רציפה
 const t=document.getElementById('track'),u=t.firstElementChild.cloneNode(true);u.setAttribute('aria-hidden','true');t.appendChild(u);
 }
